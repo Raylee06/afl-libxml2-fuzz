@@ -1,0 +1,7 @@
+libxml2-2.9.4/
+AFLplusplus/
+afl_out/
+*.o
+*.a
+*.log
+__pycache__/
