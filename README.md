@@ -1,21 +1,21 @@
 # afl-libxml2-fuzz
 
-用 AFL++ 对 libxml2 2.9.4 做了一轮模糊测试，记录环境搭建、种子准备、并行 fuzz 和崩溃分诊的过程。
+用AFL++对libxml2 2.9.4做了一轮模糊测试，记录环境搭建、种子准备、并行fuzz和崩溃分诊的过程。
 
 ## 环境
 
-Ubuntu 20.04 虚拟机，AFL++ 4.05c（afl-clang-fast + ASAN），libxml2 2.9.4。
+Ubuntu 20.04虚拟机，AFL++ 4.05c（afl-clang-fast + ASAN），libxml2 2.9.4。
 
 ## 搭环境时踩的坑
 
-- 20.04 默认的 clang-10 编不了 AFL++ stable（最低要 LLVM 14），换 4.05c 才过。
-- GitHub raw 下载被代理拦了证书，wget 加 --no-check-certificate 绕过。
-- 从 Fuzzing101 下的 SampleInput.xml 被代理污染成 15KB，官方其实只有 15 字节。
+- 20.04默认的clang-10编不了AFL++ stable（最低要LLVM 14），换4.05c才过。
+- GitHub raw下载被代理拦了证书，wget加--no-check-certificate绕过。
+- 从Fuzzing101下的SampleInput.xml被代理污染成15KB，官方其实只有15字节。
 
 ## 跑法
 
-种子用 libxml2 test/*.xml，afl-cmin 从 39 精简到 35。字典用 AFL++ 自带的 xml.dict。
-master 加 -D，slave 不加；都开 --valid，CVE-2017-9048 的触发点在 DTD 校验路径上。
+种子用libxml2 test/*.xml，afl-cmin从39精简到35。字典用AFL++自带的xml.dict。
+master加-D，slave不加；都开--valid，CVE-2017-9048的触发点在DTD校验路径上。
 
 ```bash
 ./scripts/fuzz_master.sh
@@ -24,10 +24,10 @@ master 加 -D，slave 不加；都开 --valid，CVE-2017-9048 的触发点在 DT
 
 ## 结果
 
-跑了两个实例，单实例约 1h41m，合计 230 万次执行，覆盖率 11.92% / 12.48%，stability 98.73% / 99.05%，0 saved crash。
+跑了两个实例，单实例约1h41m，合计230万次执行，覆盖率11.92%/12.48%，stability 98.73%/99.05%，0 saved crash。
 
-用公开 PoC 验证了 ASAN 链路能抓到 CVE-2017-9048（栈顶 xmlSnprintfElementContent），分诊流程见 crashes_triage/。
+用公开PoC验证了ASAN链路能抓到CVE-2017-9048（栈顶xmlSnprintfElementContent），分诊流程见crashes_triage/。
 
 ## 说明
 
-学习目的，PoC 来自官方修复 commit，不是自己挖的 0day。
+学习目的，PoC来自官方修复commit，不是自己挖的0day。

@@ -11,7 +11,7 @@ sudo apt install -y build-essential clang llvm python3-dev python3-pip \
 
 ## AFL++ 4.05c
 
-20.04 的 clang-10 编不了 stable（最低 LLVM 14），所以锁 4.05c。
+20.04的clang-10编不了stable（最低LLVM 14），所以锁4.05c。
 
 ```bash
 cd ~
@@ -20,7 +20,7 @@ cd AFLplusplus
 make -j$(nproc) && sudo make install
 ```
 
-验证看 banner：`afl-fuzz 2>&1 | head -3`，能打印版本号就行。注意 4.05c 没有 `-V` 版本号选项。
+验证看banner：`afl-fuzz 2>&1 | head -3`，能打印版本号就行。注意4.05c没有`-V`版本号选项。
 
 ## libxml2 2.9.4
 
