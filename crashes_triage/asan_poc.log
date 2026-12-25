@@ -1,0 +1,60 @@
+=================================================================
+==2921232==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7ffcbe33f0c8 at pc 0x00000048039b bp 0x7ffcbe33dc70 sp 0x7ffcbe33d418
+WRITE of size 4991 at 0x7ffcbe33f0c8 thread T0
+    #0 0x48039a in strcat (/home/ray/afl-libxml2-fuzz/libxml2-2.9.4/xmllint+0x48039a)
+    #1 0x59026a in xmlSnprintfElementContent /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/valid.c:1279:3
+    #2 0x5a300b in xmlValidateElementContent /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/valid.c:5445:6
+    #3 0x5a21e2 in xmlValidateOneElement /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/valid.c:6152:12
+    #4 0x7451b2 in xmlSAX2EndElementNs /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/SAX2.c:2467:24
+    #5 0x5287ba in xmlParseElement /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/parser.c:10203:3
+    #6 0x53210f in xmlParseDocument /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/parser.c:10953:2
+    #7 0x545f25 in xmlDoRead /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/parser.c:15432:5
+    #8 0x546134 in xmlReadMemory /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/parser.c:15518:13
+    #9 0x4cc71e in parseAndPrintFile /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/xmllint.c:2371:9
+    #10 0x4c6c34 in main /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/xmllint.c:3767:7
+    #11 0x7f9f3274d082 in __libc_start_main /build/glibc-B3wQXB/glibc-2.31/csu/../csu/libc-start.c:308:16
+    #12 0x41c5ad in _start (/home/ray/afl-libxml2-fuzz/libxml2-2.9.4/xmllint+0x41c5ad)
+
+Address 0x7ffcbe33f0c8 is located in stack of thread T0 at offset 5128 in frame
+    #0 0x5a289f in xmlValidateElementContent /home/ray/afl-libxml2-fuzz/libxml2-2.9.4/valid.c:5231
+
+  This frame has 3 object(s):
+    [32, 82) 'fn' (line 5288)
+    [128, 5128) 'expr' (line 5441)
+    [5392, 10392) 'list' (line 5442) <== Memory access at offset 5128 partially underflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/home/ray/afl-libxml2-fuzz/libxml2-2.9.4/xmllint+0x48039a) in strcat
+Shadow bytes around the buggy address:
+  0x100017c5fdc0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100017c5fdd0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100017c5fde0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100017c5fdf0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100017c5fe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x100017c5fe10: 00 00 00 00 00 00 00 00 00[f2]f2 f2 f2 f2 f2 f2
+  0x100017c5fe20: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+  0x100017c5fe30: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00
+  0x100017c5fe40: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100017c5fe50: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x100017c5fe60: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+  Shadow gap:              cc
+==2921232==ABORTING

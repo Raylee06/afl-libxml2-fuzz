@@ -1,0 +1,50 @@
+[0;36mafl-tmin++4.05c[0m by Michal Zalewski
+[1;92m[+] [0mEnabled environment variable ASAN_OPTIONS with value abort_on_error=1:detect_leaks=0:symbolize=0[0m
+
+[1;92m[+] [0mRead 5037 bytes from '/home/ray/afl-libxml2-fuzz/crashes_triage/known_poc.xml'.[0m
+[1;94m[*] [0mSpinning up the fork server...[0m
+[1;92m[+] [0mAll right - fork server is up.[0m
+[1;94m[*] [0mTarget map size: 42998[0m
+[1;94m[*] [0mPerforming dry run (mem limit = 0 MB, timeout = 2000 ms)...[0m
+[1;92m[+] [0mProgram exits with a signal, minimizing in [0;35mcrash[0m mode.[0m
+[1;94m[*] [0m[1;97mStage #0: [0mOne-time block normalization...[0m
+[1;92m[+] [0mBlock normalization complete, 4928 bytes replaced.[0m
+[1;94m[*] [0m[1;93m--- [1;97mPass #1 [1;93m---[0m
+[1;94m[*] [0m[1;97mStage #1: [0mRemoving blocks of data...[0m
+[1;90m    Block length = 512, remaining size = 5037
+[0m[1;90m    Block length = 256, remaining size = 5037
+[0m[1;90m    Block length = 128, remaining size = 5037
+[0m[1;90m    Block length = 64, remaining size = 5037
+[0m[1;90m    Block length = 32, remaining size = 5037
+[0m[1;90m    Block length = 16, remaining size = 5037
+[0m[1;90m    Block length = 8, remaining size = 5037
+[0m[1;90m    Block length = 4, remaining size = 5037
+[0m[1;90m    Block length = 2, remaining size = 5036
+[0m[1;90m    Block length = 1, remaining size = 5036
+[0m[1;92m[+] [0mBlock removal complete, 7 bytes deleted.[0m
+[1;94m[*] [0m[1;97mStage #2: [0mMinimizing symbols (23 code points)...[0m
+[1;92m[+] [0mSymbol minimization finished, 0 symbols (0 bytes) replaced.[0m
+[1;94m[*] [0m[1;97mStage #3: [0mCharacter minimization...[0m
+[1;92m[+] [0mCharacter minimization done, 68 bytes replaced.[0m
+[1;94m[*] [0m[1;93m--- [1;97mPass #2 [1;93m---[0m
+[1;94m[*] [0m[1;97mStage #1: [0mRemoving blocks of data...[0m
+[1;90m    Block length = 512, remaining size = 5030
+[0m[1;90m    Block length = 256, remaining size = 5030
+[0m[1;90m    Block length = 128, remaining size = 5030
+[0m[1;90m    Block length = 64, remaining size = 5030
+[0m[1;90m    Block length = 32, remaining size = 5030
+[0m[1;90m    Block length = 16, remaining size = 5030
+[0m[1;90m    Block length = 8, remaining size = 5030
+[0m[1;90m    Block length = 4, remaining size = 5030
+[0m[1;90m    Block length = 2, remaining size = 5030
+[0m[1;90m    Block length = 1, remaining size = 5030
+[0m[1;92m[+] [0mBlock removal complete, 0 bytes deleted.[0m
+
+[1;90m     File size reduced by : [0m0.14% (to 5030 bytes)
+[1;90m    Characters simplified : [0m99.32%
+[1;90m     Number of execs done : [0m417
+[1;90m          Fruitless execs : [0mpath=264 crash=0 hang=0
+
+[1;94m[*] [0mWriting output to '/home/ray/afl-libxml2-fuzz/crashes_triage/poc_min.xml'...[0m
+[1;92m[+] [0mWe're done here. Have a nice day!
+[0m
